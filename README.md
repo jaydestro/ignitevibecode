@@ -113,12 +113,24 @@ CONTAINER_NAME=todos
 ignitevibecode/
 ├── app.py                 # Main Flask application
 ├── cosmos_db_client.py    # Cosmos DB client class
+├── config.py             # Centralized configuration and SSL management
+├── run.py                # Enhanced startup script with validation
+├── test_setup.py         # Environment validation and testing
 ├── requirements.txt       # Python dependencies
 ├── .env                   # Environment configuration
 ├── setup_emulator.sh      # Linux/Mac emulator setup script
 ├── setup_emulator.bat     # Windows emulator setup script
 ├── README.md             # This file
+├── .github/
+│   ├── copilot-instructions.md    # GitHub Copilot repository instructions
+│   └── prompts/                   # Reusable GitHub Copilot prompts
+│       ├── flask-todo-development.prompt.md
+│       ├── add-todo-feature.prompt.md
+│       ├── fix-database-connection.prompt.md
+│       ├── update-ui-components.prompt.md
+│       └── deploy-to-azure.prompt.md
 └── templates/
+    ├── base.html         # Base template with Bootstrap theming
     ├── index.html        # Main todo list page
     ├── edit.html         # Edit todo page
     ├── 404.html          # 404 error page
@@ -207,6 +219,30 @@ docker start cosmos-emulator
 # Remove emulator container
 docker rm cosmos-emulator
 ```
+
+## 🤖 GitHub Copilot Integration
+
+This project includes comprehensive GitHub Copilot configuration for consistent development assistance:
+
+### Repository Instructions
+- **`.github/copilot-instructions.md`** - Repository-wide custom instructions that provide GitHub Copilot with context about the project architecture, coding standards, and best practices.
+
+### Specialized Prompts
+Located in `.github/prompts/`, these reusable prompts provide targeted assistance:
+
+- **`flask-todo-development.prompt.md`** - General Flask todo app development guidance
+- **`add-todo-feature.prompt.md`** - Adding new features to the existing application
+- **`fix-database-connection.prompt.md`** - Troubleshooting database connectivity issues
+- **`update-ui-components.prompt.md`** - UI/UX enhancement and Bootstrap component updates
+- **`deploy-to-azure.prompt.md`** - Production deployment preparation and Azure configuration
+
+### Using GitHub Copilot with this Project
+
+1. **In VS Code**: Open Copilot Chat → Click paperclip icon → Select "Prompt..." → Choose appropriate prompt file
+2. **Repository Context**: Copilot automatically uses the instructions file for repository-aware suggestions
+3. **Consistent Results**: All prompts reference existing code patterns and maintain established architecture
+
+This ensures that GitHub Copilot provides assistance that follows the project's established patterns for Flask routing, Azure Cosmos DB integration, Bootstrap UI components, and SSL configuration management.
 
 ## 🔍 Development Notes
 
